@@ -37,8 +37,8 @@ Cible candidate : https://dominicfinance1.lovable.app/ — PLAUSIBLE, NON CONFIR
 
 ## Identité — éléments actuellement disponibles
 1. GitHub : dépôt public takatakca/DOMINICFINANCE, branche main; fichiers observés = notes/documentation, aucun code app dans l'arborescence vérifiée.
-2. Index web : page candidate titrée « Entrar — Dominic Finance » / « Dominic Finance »; contenu indexé avec écran de connexion et modules annoncés. Exploration de recherche indiquée comme datant du mois précédent; ce n'est ni une attestation de propriété ni un test fonctionnel.
-3. Ouverture directe web : métadonnées/titre « Dominic Finance — Controle Financeiro Inteligente », mais aucune ligne de contenu lisible. Tentative de téléchargement direct échouée.
+2. Résultat de recherche web : page candidate titrée « Entrar — Dominic Finance » / « Dominic Finance »; contenu indexé avec écran de connexion et modules annoncés. Cette vue indiquait « Crawled: last month ».
+3. Ouverture directe de la même référence : métadonnées/titre « Dominic Finance — Controle Financeiro Inteligente », aucune ligne de contenu lisible, et métadonnée distincte « Crawled: 4 months ago ». Les deux vues donnent donc des dates d'exploration différentes; aucune ne constitue un contrôle runtime en direct. Tentative de téléchargement direct échouée.
 4. Aucune liaison indépendante entre l'URL et le dépôt GitHub. Conclusion : candidate plausible; identité officielle non confirmée.
 
 ## Inventaire
