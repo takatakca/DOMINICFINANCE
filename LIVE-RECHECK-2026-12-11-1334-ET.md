@@ -58,3 +58,42 @@ After those actions, the next sequence is: independently collect EV-001..EV-004 
 
 ## Conclusion
 **IN PROGRESS — BLOCKED — NOT 100% FINALIZED OR LIVE-VERIFIED.** This note records the fresh recheck and no additional product changes were safe or authorised. GitHub is updated; Google Drive remains explicitly unavailable and unsynced. No email sent.
+
+
+---
+
+## Addendum — relecture complète et réconciliation des notes — 2026-12-11 17:57 ET
+
+Cette section complète le contrôle de 13:34 ET; elle le conserve comme historique.
+
+### Relecture du contenu existant
+README, statut daté du 2026-12-11, matrice TEST-MATRIX-42 et registre EVIDENCE-PACK-EV-001-016 relus sur `main`. Le README et STATUS contenaient encore des références de HEAD et un nombre de fichiers anciens. Ils ont été actualisés :
+- README : commit documentaire `5de4777ccc72b6a28cbaaceff6921e1ecaffd3f3`.
+- STATUS-2026-12-11 : commit documentaire `c336a2d1ed6bf44fc25eb049231e63704bd0ad70`.
+- HEAD juste avant ce nouvel addendum : `c336a2d1ed6bf44fc25eb049231e63704bd0ad70`.
+
+### Nouveaux contrôles / découvertes
+- Le dépôt n'a qu'une branche visible, `main`; son arborescence comprend 11 fichiers Markdown, aucun code source applicatif, manifeste/lockfile ou workflow `.github/workflows`.
+- La recherche de dépôts de l'installation GitHub connectée retourne `takatakca/DOMINICFINANCE` comme seul résultat pour `DOMINICFINANCE`; recherche `Dominic Finance` : aucun autre dépôt. Cette recherche est limitée aux dépôts auxquels cette installation a accès.
+- Les PR (tous états), Actions `main` et releases restent respectivement `[]`, `total_count=0` et `[]` à la dernière lecture avant ces corrections documentaires. Les statuts et runs avaient été vides sur le HEAD précédent `ed72a068...`; contrôler à nouveau le nouveau HEAD après publication de cet addendum.
+- Endpoint deployments de GitHub encore refusé avec HTTP 400 par le connecteur; aucune conclusion sur l'existence d'un déploiement externe.
+- Recherche publique exacte du domaine / `dominicfinance1` : aucun résultat exploitable. Nouvelle ouverture de `https://dominicfinance1.lovable.app/` : titre « Dominic Finance — Controle Financeiro Inteligente », marqué `Crawled: today`, mais 0 ligne lisible.
+- Re-test de l'environnement à `2026-12-11T22:57:10Z` : aucune réponse DNS de `getent`; `curl -I` échoue code 6 « Could not resolve host », HTTP 000. Les tentatives DoH via dns.google et cloudflare-dns.com ne peuvent pas établir la connexion sortante non plus. Cela établit une limite de réseau/résolution de cet environnement; cela ne prouve pas que l'application est hors ligne pour les visiteurs.
+- La mention tierce « Dominic Finances » dans un répertoire Lovable ne comporte pas de cible vérifiable qui permette de la relier à ce domaine/projet; ne pas l'utiliser comme preuve d'identité ou de déploiement.
+
+### Intégrations et tests relus
+- Lovable : `ENABLED / AVAILABLE / installed=false`; aucune connexion au workspace, aucun projet accessible.
+- Google Drive : `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`. Aucun fichier Drive lu, écrit ou synchronisé.
+- Matrice : 0/42 tests exécutés, aucun PASS/FAIL. Registre : 0/16 preuves ACCEPTED; EV-001/002 BLOCKED, EV-003 NOT COLLECTED, EV-004 BLOCKED, EV-005 PARTIAL au maximum, EV-007/008/015 BLOCKED, EV-009..014 et EV-016 NOT COLLECTED.
+- P0–P5 ne sont pas satisfaits : identité/autorisation officielle, sandbox/staging, comptes A/B préprovisionnés, fixtures fictives, build identifiée, règles de preuve et nettoyage.
+
+### Blocage humain — action pour Matt / opérateur
+Le responsable requis reste le propriétaire/opérateur du workspace/projet Lovable réellement derrière `dominicfinance1.lovable.app`. **Matt est la personne à solliciter seulement s'il détient effectivement ce workspace ou les droits de publication; cette relation n'est pas prouvée ici.**
+1. Connecter Lovable à ChatGPT avec le compte contrôlant ce workspace et confirmer l'URL officielle + autorisation de lecture/tests limitée.
+2. Accorder l'accès au projet et transmettre project ID/slug, état `Live` du domaine dans Project Settings → Domains, deployment/build ID, horodatage, environnement et source commit.
+3. Fournir le dépôt source lié à ce build ou l'export exact.
+4. Préparer un sandbox/staging isolé, deux comptes A/B, rôles, fixtures fictives et procédure de nettoyage; ne pas utiliser de clients ni de vrais comptes financiers.
+5. L'administrateur ChatGPT doit réactiver Google Drive.
+
+### Statut
+**EN COURS — BLOQUÉ — PAS 100 % FINALISÉ / LIVE-VÉRIFIÉ.** Les notes de référence GitHub ont été réconciliées. Aucune action produit supplémentaire ne peut être réalisée sans identité/source de l'application, accès au workspace et environnement de test autorisé. Aucun email, achat, compte, paiement ou partage de données personnelles.
