@@ -20,7 +20,7 @@ Protection de branche : `protected=false`, `protection.enabled=false`.
 - Pour le HEAD : aucun run associé aux événements `push` ou `pull_request`.
 - Combined commit status pour HEAD : `statuses=[]`.
 - Releases : `[]`.
-- Arbre Git récursif le plus récent disponible avant ce commit documentaire : six fichiers Markdown connus; le dernier arbre affiché avant le dernier ajout comprenait README, la matrice, le registre EV et les notes de statut/recontrôle. Aucun code applicatif, manifeste, lockfile ou workflow n'est identifié.
+- Arbre Git récursif relu après le commit de cette note (`truncated=false`) : **huit fichiers, tous Markdown** — `EVIDENCE-PACK-EV-001-016.md`, `LIVE-RECHECK-2026-12-11-1227-ET.md`, `LIVE-RECHECK-2026-12-11.md`, `README.md`, `STATUS-2026-12-09.md`, `STATUS-2026-12-10.md`, `STATUS-2026-12-11.md` et `TEST-MATRIX-42.md`. Aucun code applicatif, manifeste, lockfile ou workflow n'est présent dans cet arbre.
 - Les routes GitHub d'Actions/workflows et de deployments restent refusées par le connecteur avec HTTP 400; les lectures correspondantes ne sont donc pas prouvées par ces routes. La recherche du dossier `.github/workflows` renvoyait déjà 404 et aucun run ou check n'est observé.
 
 À ne pas conclure : l'absence de runs/checks GitHub et l'indisponibilité de l'API deployments via ce connecteur ne démontrent pas que l'application n'a aucun déploiement externe (par exemple dans Lovable).
