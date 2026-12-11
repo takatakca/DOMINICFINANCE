@@ -97,3 +97,28 @@ Le responsable requis reste le propriétaire/opérateur du workspace/projet Lova
 
 ### Statut
 **EN COURS — BLOQUÉ — PAS 100 % FINALISÉ / LIVE-VÉRIFIÉ.** Les notes de référence GitHub ont été réconciliées. Aucune action produit supplémentaire ne peut être réalisée sans identité/source de l'application, accès au workspace et environnement de test autorisé. Aucun email, achat, compte, paiement ou partage de données personnelles.
+
+
+## Addendum final — contrôle après réconciliation des notes — 2026-12-11 17:58 ET
+
+HEAD vérifié juste avant ce dernier addendum : `1092f9036b09cac2d49e4110b193f53274d3abee`.
+
+Les deux notes de référence ont été lues après leurs mises à jour :
+- README — blob `342327984afeb83248c8b1ad1719580d52f30b3d`; SHA/inventaire obsolètes retirés; liens vers matrice, pack EV et statut consolidé.
+- STATUS-2026-12-11 — blob `d195779e6c4e9f1c9cd81458a20cc2d5accfd3e6`; état reconsolidé, blocs opérationnels et action pour Matt conditionnée à sa qualité de propriétaire/opérateur.
+- Ce journal — blob `318b23087f78756deafca99151bb4185919853ee` avant cet addendum; contenu précédent relu.
+
+Contrôles GitHub après la mise à jour des deux notes :
+- Branche `main` à `1092f9036b09cac2d49e4110b193f53274d3abee`; une seule branche observée et non protégée.
+- PR tous états : `[]`.
+- Actions `main` : `total_count=0`, `workflow_runs=[]`.
+- Combined status sur ce HEAD : `statuses=[]`.
+- Runs sur ce HEAD pour `push` : `[]`; pour `pull_request` : `[]`.
+- Releases : `[]`.
+- Arbre : 11 fichiers Markdown, `truncated=false`; aucun source applicatif, manifest/lockfile ou workflow CI.
+- Endpoint deployments refusé à nouveau par le connecteur (HTTP 400, endpoint non autorisé); aucun état de déploiement n'est inféré.
+- Le connecteur Lovable reste `ENABLED / AVAILABLE / installed=false`; Google Drive reste `DISABLED_BY_ADMIN / NOT_AVAILABLE / installed=false`.
+
+Après publication de ce dernier addendum, la tête `main` sera un commit documentaire supplémentaire. Aucun changement applicatif/production n'est inclus; une absence d'Actions sur le nouveau commit ne sera pas interprétée comme validation applicative ou preuve de déploiement.
+
+Conclusion maintenue : **EN COURS — BLOQUÉ — NON 100 % LIVE-VÉRIFIÉ**. Aucune note Drive synchronisée, aucun email envoyé et aucune donnée personnelle approuvée/partagée.
