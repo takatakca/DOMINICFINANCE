@@ -1,0 +1,8 @@
+# Financial data never goes in this (public) repository: it lives in the
+# owner's private Google Drive folder (see NOTES-GMAIL-EXTRACTION.md).
+output/
+data/
+private/
+*.csv
+*.json
+__pycache__/
