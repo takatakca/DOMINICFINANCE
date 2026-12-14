@@ -1,6 +1,6 @@
 # DOMINICFINANCE — suivi du dépôt, branche applicative et validation LIVE
 
-Dernière réconciliation : **2026-12-14 02:30 ET**. Lire d'abord le [handoff, worklog et la file d'actions](HANDOFF-2026-12-14.md) avant toute reprise.
+Dernière réconciliation documentaire : **2026-12-14**. Pour le dernier détail des cycles de vérification, lire d'abord le [handoff, worklog et la file d'actions](HANDOFF-2026-12-14.md) avant toute reprise.
 
 ## Dépôt GitHub
 
@@ -8,7 +8,7 @@ Dernière réconciliation : **2026-12-14 02:30 ET**. Lire d'abord le [handoff, w
 - Visibilité : public
 - Branches observées : `main` et `claude/gmail-financial-extraction-t5qvy0`; les deux sont non protégées.
 - `main` contient la documentation de validation de la cible Lovable (11 fichiers Markdown avant le handoff du 2026-12-14), pas le code de l'interface.
-- La branche `claude/gmail-financial-extraction-t5qvy0` contient une pipeline Python distincte d'extraction financière locale à partir d'exports Gmail. Elle est divergente (1 commit ahead / 26 behind `main` après la réconciliation documentaire atomique du 2026-12-14), sans PR, et n'est pas identifiée comme source de l'app Lovable. Ne pas la fusionner avant décision et revue de l'opérateur.
+- La branche `claude/gmail-financial-extraction-t5qvy0` contient une pipeline Python distincte d'extraction financière locale à partir d'exports Gmail. Elle est divergente, sans PR, et n'est pas identifiée comme source de l'app Lovable. Ne pas la fusionner avant décision et revue de l'opérateur; consulter le dernier handoff pour le compte ahead/behind vérifié après les mises à jour documentaires.
 - PR (tous états) : aucune; GitHub Actions sur `main` : zéro run; releases : aucune.
 - Les endpoints API de déploiement/environnements sont refusés par le connecteur; cet échec ne prouve pas l'absence de déploiement externe.
 
