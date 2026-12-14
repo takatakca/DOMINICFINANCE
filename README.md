@@ -1,47 +1,39 @@
-# DOMINICFINANCE — suivi du dépôt et validation LIVE
+# DOMINICFINANCE — suivi du dépôt, branche applicative et validation LIVE
 
-Dernière réconciliation documentaire : **2026-12-11, 17:57 ET**. Voir le journal horodaté pour les détails de la dernière vérification en lecture seule.
+Dernière réconciliation : **2026-12-14 02:30 ET**. Lire d'abord le [handoff, worklog et la file d'actions](HANDOFF-2026-12-14.md) avant toute reprise.
 
 ## Dépôt GitHub
 
 - Dépôt : https://github.com/takatakca/DOMINICFINANCE
 - Visibilité : public
-- Branche par défaut : `main`; une seule branche observée, non protégée.
-- HEAD au début de la réconciliation du 2026-12-11 17:57 ET : `ed72a06866a1ccc81c797ea6963a599bb16fc942`.
-- Arbre observé : **11 fichiers Markdown**, aucun code applicatif, manifeste/lockfile ou workflow GitHub Actions.
-- Pull requests (tous états) : aucune.
-- GitHub Actions sur `main` : zéro exécution; statuts combinés du HEAD : aucune entrée.
-- Releases : aucune.
-- L'endpoint de déploiements GitHub est refusé par le connecteur (HTTP 400, endpoint non autorisé). Cela ne prouve pas l'absence de déploiement externe.
+- Branches observées : `main` et `claude/gmail-financial-extraction-t5qvy0`; les deux sont non protégées.
+- `main` contient la documentation de validation de la cible Lovable (11 fichiers Markdown avant le handoff du 2026-12-14), pas le code de l'interface.
+- La branche `claude/gmail-financial-extraction-t5qvy0` contient une pipeline Python distincte d'extraction financière locale à partir d'exports Gmail. Elle est divergente (1 commit ahead / 20 behind `main`), sans PR, et n'est pas identifiée comme source de l'app Lovable. Ne pas la fusionner avant décision et revue de l'opérateur.
+- PR (tous états) : aucune; GitHub Actions sur `main` : zéro run; releases : aucune.
+- Les endpoints API de déploiement/environnements sont refusés par le connecteur; cet échec ne prouve pas l'absence de déploiement externe.
 
-La recherche des dépôts accessibles via l'installation GitHub connectée ne trouve qu'un seul dépôt correspondant à `DOMINICFINANCE` — celui-ci. La recherche « Dominic Finance » ne trouve pas de dépôt distinct dans cet ensemble accessible. Cela ne couvre pas les dépôts ou workspaces auxquels cette connexion n'a pas accès.
-
-## Application publique candidate — non confirmée
+## App publique candidate
 
 URL candidate : https://dominicfinance1.lovable.app/
 
-L'identité officielle de cette cible, le workspace/projet Lovable qui la contrôle et son lien avec ce dépôt ne sont pas confirmés. L'ouverture web récente affiche un titre mais aucune ligne lisible; les recherches exactes récentes ne retournent pas de résultat exploitable. Depuis l'environnement de vérification, DNS ne résout pas l'hôte (`curl` code 6, HTTP 000). Ce résultat local n'est pas une preuve que le site est hors ligne pour tous. Aucun HTTP/TLS reproductible, build ID, deployment ID ou commit source relié n'a été recueilli.
+Identité officielle, propriétaire du workspace, projet Lovable, build/deployment ID et source commit non confirmés. La recherche indexée présente un ancien extrait de connexion, mais l'ouverture directe récente donne zéro ligne lisible. Le contrôle DNS local échoue; ce n'est pas une preuve que le site est hors ligne pour tous. Voir le handoff du 14 décembre pour les éléments et limitations exacts.
 
-## État de validation
+## Validation
 
-- Tests fonctionnels : **0/42 exécutés** (AI 0/8, SH 0/9, BG 0/8, GO 0/8, RP 0/9); aucun PASS/FAIL.
+- Application : **0/42 tests exécutés**, aucun PASS/FAIL.
 - Preuves fonctionnelles : **0/16 ACCEPTED**.
-- EV-001/EV-002 : BLOCKED; EV-003 : NOT COLLECTED; EV-004 : BLOCKED; EV-005 : PARTIAL uniquement sur la base d'éléments indexés; EV-006..EV-016 selon le registre de preuves, aucun élément accepté.
+- La branche Gmail a 8 tests unitaires synthétiques réussis lors de la dernière passe; ils sont indépendants des 42 tests de l'application. Un défaut statique du résumé financier reste à corriger avant toute intégration.
 - Matrice : [TEST-MATRIX-42.md](TEST-MATRIX-42.md).
 - Registre de preuves : [EVIDENCE-PACK-EV-001-016.md](EVIDENCE-PACK-EV-001-016.md).
-- Dernier recontrôle détaillé : [LIVE-RECHECK-2026-12-11-1334-ET.md](LIVE-RECHECK-2026-12-11-1334-ET.md).
-- État consolidé : [STATUS-2026-12-11.md](STATUS-2026-12-11.md).
+- Statut consolidé et handoff : [HANDOFF-2026-12-14.md](HANDOFF-2026-12-14.md).
+- Statut précédent conservé comme historique : [STATUS-2026-12-11.md](STATUS-2026-12-11.md).
 
-## Actions externes requises
+## Actions externes
 
-**Matt, si c'est bien lui le propriétaire/opérateur du workspace Lovable concerné**, ou à défaut le véritable propriétaire/opérateur, doit :
-1. Connecter l'intégration Lovable avec le compte qui contrôle le workspace et confirmer par écrit que l'URL candidate est l'application officielle DOMINICFINANCE, avec autorisation de lecture et périmètre de test.
-2. Donner accès au projet exact et fournir project ID/slug, capture des paramètres de domaine publiés/actifs, build/deployment ID, horodatage, environnement et révision source/commit.
-3. Identifier le dépôt réellement relié au build ou fournir l'export source correspondant. Le présent dépôt GitHub est documentaire seulement.
-4. Avant tout test, fournir un sandbox/staging isolé, deux comptes A/B préprovisionnés, leurs rôles, fixtures entièrement fictives et procédure de nettoyage.
+Le propriétaire/opérateur réel du workspace Lovable doit confirmer l'URL officielle, donner accès au projet, fournir project ID/slug, domaine publié/Live, build ID, source commit et dépôt lié, puis fournir un sandbox autorisé avec comptes A/B préprovisionnés et fixtures fictives. Matt est concerné uniquement s'il contrôle réellement ce workspace.
 
-**Administrateur ChatGPT/workspace :** réactiver Google Drive. État constaté : `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`. **Aucune note n'a été lue, écrite ou synchronisée dans Drive.**
+L'administrateur ChatGPT/workspace doit réactiver Google Drive. État vérifié : `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucun fichier Drive n'a été lu, écrit ou synchronisé.
 
-## Décision
+## Règles de périmètre
 
-**EN COURS — BLOQUÉ — PAS 100 % FINALISÉ NI LIVE-VÉRIFIÉ.** Aucun achat, paiement, transaction, compte de test créé, donnée financière réelle manipulée, donnée personnelle partagée ou courriel envoyé. Ne pas déclarer terminé avant acceptation des preuves et clôture des tests.
+Aucun achat, paiement, commande, connexion Gmail, utilisation de données financières réelles, approbation/partage de données personnelles, reset, changement DNS, déploiement ou courriel. Aucune donnée de mailbox ni sortie financière ne doit être poussée dans ce dépôt public.
