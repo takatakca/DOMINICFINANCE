@@ -16,7 +16,7 @@ Dernière réconciliation documentaire : **2026-12-14**. Pour le dernier détail
 
 URL candidate : https://dominicfinance1.lovable.app/
 
-Identité officielle, propriétaire du workspace, projet Lovable, build/deployment ID et source commit non confirmés. La recherche indexée présente un ancien extrait de connexion, mais l'ouverture directe récente donne zéro ligne lisible. Le contrôle DNS local échoue; ce n'est pas une preuve que le site est hors ligne pour tous. Voir le handoff du 14 décembre pour les éléments et limitations exacts.
+Identité officielle, propriétaire du workspace, projet Lovable, build/deployment ID et source commit non confirmés. L'ouverture web fournit zéro ligne lisible; le dernier contrôle DNS/HTTPS local échoue (`Could not resolve host`, HTTP 000). Ce n'est pas une preuve que le site est hors ligne pour tous les visiteurs. Voir le handoff du 14 décembre pour les éléments, preuves et limitations exacts.
 
 ## Validation
 
