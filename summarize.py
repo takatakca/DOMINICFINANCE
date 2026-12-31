@@ -42,8 +42,11 @@ def main(path):
     out = []
     p = out.append
 
-    dates = sorted(r["date"] for r in rows)
     p("# Financial extraction from Gmail\n")
+    if not rows:
+        p("No financial events in this export.\n")
+        return "\n".join(out)
+    dates = sorted(r["date"] for r in rows)
     p(f"Period: {dates[0]} → {dates[-1]} · {len(rows)} financial events from "
       f"{len({r['thread_id'] for r in rows})} email threads\n")
     p("Amounts are in CAD. Each row in `transactions.csv` links back to the Gmail message.\n")
@@ -54,19 +57,26 @@ def main(path):
     copies = [r for r in inter if r["status"].startswith("copy of")]
     real_in = [r for r in inter if r["direction"] == "in" and r["status"] == "received"]
     real_out = [r for r in inter if r["direction"] == "out" and not r["status"].startswith("internal")]
+    # A notice can lack an amount: leave it out of counts and totals, and say so.
+    unpriced = [r for r in real_in + real_out if r["amt"] is None]
+    real_in = [r for r in real_in if r["amt"] is not None]
+    real_out = [r for r in real_out if r["amt"] is not None]
     tin, tout = sum(r["amt"] for r in real_in), sum(r["amt"] for r in real_out)
     p("## 1. Interac e-Transfers\n")
     p(f"| | Count | Total |\n|---|---:|---:|\n"
       f"| Received (from others) | {len(real_in)} | {money(tin)} |\n"
       f"| Sent (to others) | {len(real_out)} | {money(tout)} |\n"
       f"| **Net** | | **{money(tin - tout)}** |\n")
+    if unpriced:
+        p(f"Left out of the table: {len(unpriced)} received or sent transfer notices with no amount.\n")
     p(f"Not counted: {len(copies)} incoming copies of transfers the owner sent "
-      f"({money(sum(r['amt'] for r in copies))}, already counted as sent), "
+      f"({money(sum(r['amt'] or 0 for r in copies))}, already counted as sent), "
       f"{len(internal)} transfers between the owner's own accounts "
-      f"({money(sum(r['amt'] for r in internal))}), and "
+      f"({money(sum(r['amt'] or 0 for r in internal))}), and "
       f"{len([r for r in inter if r['status'] in ('pending', 'cancelled')])} pending/cancelled notices.\n")
-    last = max(r["date"] for r in inter)
-    p(f"Last Interac notification in the mailbox: {last}.\n")
+    if inter:
+        last = max(r["date"] for r in inter)
+        p(f"Last Interac notification in the mailbox: {last}.\n")
 
     p("### By month\n\n| Month | Received | Sent | Net |\n|---|---:|---:|---:|")
     by_m = collections.defaultdict(lambda: [0.0, 0.0])
