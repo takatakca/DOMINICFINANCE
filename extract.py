@@ -200,6 +200,12 @@ def is_noise(m):
     return any(n in sender for n in NOISE_SENDERS) or bool(NOISE_SUBJECT.search(m.get("subject", "")))
 
 
+# Column order of transactions.csv; also the header when nothing is found.
+FIELDS = ("date", "category", "direction", "counterparty", "entity", "description",
+          "reference", "amount", "currency", "status", "notes", "source", "gmail_link",
+          "message_id", "thread_id")
+
+
 def build(messages, details, cfg, since):
     rows, seen_docs, seen_threads = [], set(), set()
     for m in sorted(messages, key=lambda m: m["date"]):
@@ -211,9 +217,9 @@ def build(messages, details, cfg, since):
         d = details.get(m["id"]) or details.get(m["threadId"]) or {}
         if d.get("skip"):
             continue
-        row = dict(date=m["date"][:10], category="", direction="", counterparty="",
-                   entity="", description=subj, reference="", amount="", currency="CAD",
-                   status="", notes="", source="subject/snippet", gmail_link=m.get("viewUrl", ""),
+        row = dict.fromkeys(FIELDS, "")
+        row.update(date=m["date"][:10], description=subj, currency="CAD",
+                   source="subject/snippet", gmail_link=m.get("viewUrl", ""),
                    message_id=m["id"], thread_id=m["threadId"])
 
         if "payments.interac.ca" in m.get("sender", ""):
@@ -286,7 +292,7 @@ def main():
     out = Path(a.out)
     out.mkdir(exist_ok=True)
     with open(out / "transactions.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
     print(f"{len(rows)} rows -> {out / 'transactions.csv'}")
